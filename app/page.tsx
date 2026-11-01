@@ -19,7 +19,13 @@ export default function Home() {
 
   return (
     <AudioProvider>
-      <main className="min-h-screen bg-[#FAF6F0] text-invite-chocolate selection:bg-invite-burgundy selection:text-invite-ivory">
+      <main
+        className={`min-h-[100dvh] selection:bg-invite-burgundy selection:text-invite-ivory ${
+          showEnvelope
+            ? "fixed inset-0 w-full h-[100dvh] overflow-hidden bg-[#0D0204]"
+            : "min-h-screen bg-[#FAF6F0] text-invite-chocolate"
+        }`}
+      >
         <AnimatePresence mode="wait">
           {showEnvelope ? (
             /* ─── PAGE 1: Landing Animation Page (Envelope with Wax Seal) ─── */
@@ -29,6 +35,7 @@ export default function Home() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.6 }}
+              className="fixed inset-0 w-full h-[100dvh] overflow-hidden bg-[#0D0204] z-50 flex items-center justify-center"
             >
               <Envelope onOpen={() => setShowEnvelope(false)} />
             </motion.div>

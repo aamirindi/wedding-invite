@@ -474,14 +474,14 @@ export default function Envelope({ onOpen }: EnvelopeProps) {
   return (
     <div
       onClick={handleOpen}
-      className="relative w-full h-[100dvh] flex items-center justify-center overflow-hidden select-none cursor-pointer bg-[#0D0204]"
+      className="relative w-full h-full min-h-[100dvh] flex items-center justify-center overflow-hidden select-none cursor-pointer bg-[#0D0204]"
       style={{
         perspective: "1400px",
       }}
     >
       {/* ─── Envelope Device Container (Full Screen on Mobile, Centered on Desktop) ─── */}
       <div
-        className="relative w-full max-w-[460px] h-[100dvh] overflow-hidden shadow-[0_25px_60px_-15px_rgba(0,0,0,0.9)]"
+        className="relative w-full max-w-[460px] h-full min-h-[100dvh] overflow-hidden shadow-[0_25px_60px_-15px_rgba(0,0,0,0.9)]"
         style={{
           /* Deep rich burgundy leather base with realistic radial sheen */
           background: "radial-gradient(ellipse at 50% 48%, #4A131F 0%, #300912 50%, #1A0307 85%, #0F0103 100%)",

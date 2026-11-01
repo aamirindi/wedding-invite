@@ -45,6 +45,13 @@
 /* ─── Global defaults ──────────────────────────────────────────── */
 html {
   scroll-behavior: smooth;
+  background-color: #0D0204;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #0D0204;
 }
 
 @media (prefers-reduced-motion: reduce) {
