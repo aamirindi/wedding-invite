@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+@theme {
+  /* Primary Dark Theme (Envelope) */
+  --color-invite-dark-maroon: #211011;
+  --color-invite-dark-bg: #0a0506;
+
+  /* Accent Colors */
+  --color-invite-gold: #C7A16A;
+  --color-invite-gold-light: #D9B87C;
+  --color-invite-gold-dark: #A07D4F;
+  --color-invite-cream-seal: #F4EAE0;
+  --color-invite-cream-text: #FDF9F2;
+
+  /* Paper / Ivory */
+  --color-invite-ivory: #FFF8F0;
+  --color-invite-blush: #F4DFD8;
+  --color-invite-dusty-rose: #D8A9A5;
+
+  /* Deep Accent */
+  --color-invite-burgundy: #581D2B;
+  --color-invite-burgundy-light: #7A2E3F;
+
+  /* Warm Neutrals */
+  --color-invite-brown: #735447;
+  --color-invite-chocolate: #35231F;
+
+  /* Sage */
+  --color-invite-sage: #9BA38A;
+
+  /* Legacy mappings */
+  --color-invite-paper: #FFF8F0;
+  --color-invite-paper-text: #35231F;
+
+  /* Fonts */
+  --font-serif: var(--font-cinzel), serif;
+  --font-script: var(--font-great-vibes), cursive;
+  --font-body: var(--font-cormorant), 'Cormorant Garamond', serif;
+  --font-arabic: var(--font-amiri), 'Amiri', 'Traditional Arabic', serif;
+
+  /* Custom easing */
+  --ease-elegant: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ─── Global defaults ──────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ─── Selection ─────────────────────────────────────────────────── */
+::selection {
+  background-color: #581D2B;
+  color: #FFF8F0;
+}
+
+/* ─── Scrollbar (webkit) ────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #FFF8F0;
+}
+::-webkit-scrollbar-thumb {
+  background: #D8A9A5;
+  border-radius: 3px;
+}
+
+/* ─── Utility animations ────────────────────────────────────────── */
+@layer utilities {
+  .fade-in {
+    animation: fadeIn 1.5s ease-in-out;
+  }
+  .fade-in-up {
+    animation: fadeInUp 1s var(--ease-elegant, cubic-bezier(0.22, 1, 0.36, 1)) both;
+  }
+  .shimmer {
+    animation: shimmer 3s ease-in-out infinite;
+  }
+  .float {
+    animation: float 6s ease-in-out infinite;
+  }
+  .float-slow {
+    animation: float 10s ease-in-out infinite;
+  }
+  .sway {
+    animation: sway 8s ease-in-out infinite;
+  }
+  .paper-texture {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='t'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23t)' opacity='0.03'/%3E%3C/svg%3E");
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+}
+
+/* ─── Ornamental divider ────────────────────────────────────────── */
+.ornamental-divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.ornamental-divider::before,
+.ornamental-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    to var(--dir, right),
+    transparent,
+    #C7A16A80,
+    transparent
+  );
+}
+.ornamental-divider::before {
+  --dir: right;
+}
+.ornamental-divider::after {
+  --dir: left;
+}
+
+/* ─── Gold gradient text ────────────────────────────────────────── */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #C7A16A 0%, #D9B87C 40%, #A07D4F 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
