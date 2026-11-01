@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 import { ChevronDown } from "lucide-react";
 import { weddingConfig } from "@/lib/wedding-config";
 import { DrapedFloralBouquet, ScallopedPlaque } from "@/components/ui/DrapedBouquet";
@@ -28,8 +29,31 @@ export default function WeddingCover() {
         }}
       />
 
-      {/* Top spacing */}
-      <div className="w-full h-2" />
+      {/* ─── Top Brand Logo Badge ─── */}
+      <motion.div
+        initial={{ opacity: 0, y: -10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8 }}
+        className="relative z-30 flex items-center justify-center gap-2.5 pt-2 pb-1"
+      >
+        <div className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-full overflow-hidden shadow-md border border-invite-gold/60 ring-2 ring-invite-gold/20 flex-shrink-0 bg-[#2A0B12]">
+          <Image
+            src="/logo.png"
+            alt="Asifa & Mohsin Wedding Crest"
+            fill
+            className="object-contain"
+            priority
+          />
+        </div>
+        <div className="flex flex-col text-left">
+          <span className="font-serif text-[10px] sm:text-[11px] font-bold tracking-[0.22em] text-invite-burgundy uppercase">
+            Asifa &amp; Mohsin
+          </span>
+          <span className="font-serif text-[8px] sm:text-[8.5px] tracking-[0.2em] text-invite-gold uppercase font-medium">
+            Royal Wedding • 2026
+          </span>
+        </div>
+      </motion.div>
 
       {/* ─── Center Hero Composition (Scalloped Plaque + Draped Orchids) ─── */}
       <motion.div

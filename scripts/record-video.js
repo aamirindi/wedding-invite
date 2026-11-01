@@ -34,7 +34,7 @@ async function recordVideo() {
 
   const page = await browser.newPage();
   await page.setViewport({ width: 480, height: 854, deviceScaleFactor: 2 });
-  await page.goto('http://localhost:3001', { waitUntil: 'networkidle0' });
+  await page.goto('http://localhost:3000', { waitUntil: 'networkidle0' });
 
   // Hide scrollbar globally
   await page.addStyleTag({
@@ -237,7 +237,12 @@ async function recordVideo() {
   // Clean up frames directory
   fs.rmSync(framesDir, { recursive: true, force: true });
 
+  // Copy to public directory as well
+  const publicVideo = path.join(__dirname, '..', 'public', 'wedding_invitation_video.mp4');
+  fs.copyFileSync(outputVideo, publicVideo);
+
   console.log('Video recording complete! File saved at:', outputVideo);
+  console.log('Video copied to public directory at:', publicVideo);
 }
 
 recordVideo().catch((err) => {

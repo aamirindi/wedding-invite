@@ -67,32 +67,32 @@ export default function CoupleVerseSection() {
                   }}
                 >
                   {/* Inner Fine Gold Hairline Trim */}
-                  <div className="relative w-full aspect-[9/16] overflow-hidden rounded-t-[100px] rounded-b-xl border border-invite-gold/40">
+                  <div className="relative w-full aspect-[9/17] overflow-hidden rounded-t-[100px] rounded-b-xl border border-invite-gold/40 bg-[#FAF5EE]">
                     <Image
-                      src="/images/wedding_image.jpeg"
-                      alt={`${couple.bride} & ${couple.groom} Wedding`}
+                      src="/images/couple.jpg"
+                      alt={`${couple.bride} & ${couple.groom} Standing Together`}
                       fill
-                      className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                      className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
                       sizes="(max-width: 768px) 100vw, 400px"
                       priority
                     />
-                    {/* Subtle Vignette on Image */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent pointer-events-none" />
-
-                    {/* Floating Bottom Badge on Image */}
-                    <div className="absolute bottom-4 inset-x-4 text-center pointer-events-none">
-                      <p className="font-script text-3xl sm:text-4xl text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
-                        {couple.bride} &amp; {couple.groom}
-                      </p>
-                      <p className="font-serif text-[9px] uppercase tracking-[0.24em] text-[#F5D79E] drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)] mt-0.5">
-                        December 18, 2026
-                      </p>
-                    </div>
+                    {/* Subtle warm rim glow */}
+                    <div className="absolute inset-0 ring-1 ring-inset ring-invite-gold/30 pointer-events-none rounded-t-[100px] rounded-b-xl" />
                   </div>
 
                   {/* Corner Filigree Accents */}
                   <div className="absolute bottom-4 left-4 w-3.5 h-3.5 border-b-2 border-l-2 border-invite-gold/70" />
                   <div className="absolute bottom-4 right-4 w-3.5 h-3.5 border-b-2 border-r-2 border-invite-gold/70" />
+                </div>
+
+                {/* Elegant Portrait Caption */}
+                <div className="text-center mt-3.5">
+                  <p className="font-script text-3xl sm:text-4xl text-invite-burgundy">
+                    {couple.bride} &amp; {couple.groom}
+                  </p>
+                  <p className="font-serif text-[9px] uppercase tracking-[0.24em] text-invite-gold font-semibold mt-0.5">
+                    Together in Love &amp; Faith • 18.12.2026
+                  </p>
                 </div>
               </div>
             </ScrollReveal>

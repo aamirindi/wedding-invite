@@ -32,13 +32,24 @@ const amiri = Amiri({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://wedding-invite-aamirindi.vercel.app"),
   title: "Asifa & Mohsin — Wedding Invitation",
   description:
     "You are cordially invited to celebrate the wedding of Asifa Mohd Yasin Indi and Mohsin Khan on December 18, 2026.",
+  icons: {
+    icon: [
+      { url: "/favicon.ico" },
+      { url: "/logo.svg", type: "image/svg+xml" },
+      { url: "/logo.png", type: "image/png" },
+    ],
+    apple: "/logo.png",
+    shortcut: "/favicon.ico",
+  },
   openGraph: {
     title: "Asifa & Mohsin — Wedding Invitation",
     description:
       "You are cordially invited to celebrate the wedding of Asifa Mohd Yasin Indi and Mohsin Khan.",
+    images: ["/logo.png"],
     type: "website",
   },
 };
